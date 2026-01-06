@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.spapp.mapper.EmpMapper">
+    
+    <select id="selectAll" resultType="Emp">
+        SELECT id, name, deptno
+        FROM emp
+    </select>
+    
+    <select id="selectById" resultType="Emp">
+        SELECT id, name, deptno
+        FROM emp
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByName" resultType="Emp">
+        SELECT id, name, deptno
+        FROM emp
+        WHERE name = #{name}
+    </select>
+    
+    <insert id="insert" parameterType="Emp">
+        INSERT INTO emp (id, name, deptno)
+        VALUES (#{id}, #{name}, #{deptno})
+    </insert>
+    
+    <delete id="delete">
+        DELETE FROM emp
+        WHERE id = #{id}
+    </delete>
+    
+    <select id="selectEmpDeptByName" resultType="EmpDept">
+        SELECT e.id, e.name, e.deptno, d.deptnm
+        FROM emp e
+        INNER JOIN dept d ON e.deptno = d.deptno
+        WHERE e.name = #{name}
+    </select>
+    
+    <select id="selectAllEmpDept" resultType="EmpDept">
+        SELECT e.id, e.name, e.deptno, d.deptnm
+        FROM emp e
+        INNER JOIN dept d ON e.deptno = d.deptno
+        ORDER BY e.id
+    </select>
+    
+</mapper>
+

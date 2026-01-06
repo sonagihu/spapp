@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.spapp.mapper.DeptMapper">
+    
+    <select id="selectAll" resultType="Dept">
+        SELECT deptno, deptnm
+        FROM dept
+    </select>
+    
+    <select id="selectByDeptno" resultType="Dept">
+        SELECT deptno, deptnm
+        FROM dept
+        WHERE deptno = #{deptno}
+    </select>
+    
+    <insert id="insert" parameterType="Dept">
+        INSERT INTO dept (deptno, deptnm)
+        VALUES (#{deptno}, #{deptnm})
+    </insert>
+    
+    <delete id="delete">
+        DELETE FROM dept
+        WHERE deptno = #{deptno}
+    </delete>
+    
+</mapper>
+
